@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.realcricket.controller'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.realcricket.controller'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '1.3'
+    }
+    lint { checkReleaseBuilds false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    signingConfigs {
+        release {
+            if (System.getenv('CRICKET_KEYSTORE')) {
+                storeFile file(System.getenv('CRICKET_KEYSTORE'))
+                storePassword System.getenv('CRICKET_STORE_PASSWORD')
+                keyAlias 'cricket'
+                keyPassword System.getenv('CRICKET_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('CRICKET_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+}
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}
+
+

@@ -1,0 +1,12 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        def local = file("../../.tools/maven")
+        if (local.exists()) maven { url local.toURI() }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "RealCricketController"
+include(":app")

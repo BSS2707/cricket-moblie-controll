@@ -1,0 +1,16 @@
+.venv*/
+.tools/
+__pycache__/
+*.pyc
+build/
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.tmp
+dist/
+Panda3D-1.10/
+RealCricket-Windows/
+RealCricket-Source.zip
+*.log

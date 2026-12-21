@@ -1,0 +1,4 @@
+panda3d>=1.10.14,<1.11
+websockets>=13,<16
+qrcode[pil]>=7.4,<9
+pyserial>=3.5,<4
