@@ -1,0 +1,24 @@
+ .hero:before {
+  background-image: linear-gradient(90deg, #08110e 0%, #08110e44 40%, #08110e99 100%), linear-gradient(0deg, #08110e99, transparent 45%, #08110e88), url("images/grass.png");
+}
+
+.phone-screen:after {
+  background-image: url("images/grass.png");
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .download-actions {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero:before {
+    opacity: .22;
+  }
+
+  .art-label-top {
+    top: 7px;
+  }
+}

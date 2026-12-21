@@ -1,0 +1,44 @@
+{
+  "name": "real-cricket-3d-controller",
+  "version": "1.0.0",
+  "description": "Standalone Bluetooth controller dashboard for compatible cricket games",
+  "author": "Bhavya S. Solanki",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.realcricket.controller",
+    "productName": "REAL CRICKET 3D Controller",
+    "directories": {
+      "output": "../../dist/controller-suite"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "desktop.css",
+      "desktop.js",
+      "protocol.js"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "DesktopController-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

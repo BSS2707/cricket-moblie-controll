@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081119">
+  <title>REAL CRICKET 3D Controller</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="topbar"><span class="brand-mark">RC</span><span class="brand-name">REAL CRICKET 3D<small>MOBILE CONTROLLER</small></span><span id="bluetooth" class="pill">CHECKING</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">MOTION CONTROLLER</p><h1>Ready at<br><em>the crease.</em></h1><p class="lede">A phone controller for compatible cricket games. This app is not a game.</p></section>
+    <section class="connection panel"><div class="connection-head"><div><p class="eyebrow">BLUETOOTH LE</p><strong id="connection-state">Not connected</strong></div><span id="connection-light" class="light"></span></div><p id="status" class="detail">Enable Bluetooth, then start advertising for the desktop controller.</p><button id="connect" class="primary">START BLUETOOTH ADVERTISING</button><button id="disconnect" class="secondary" disabled>DISCONNECT</button></section>
+    <section class="readout panel"><div class="section-head"><div><p class="eyebrow">LIVE MOVEMENT</p><h2>Sensor readout</h2></div><span id="motion-state" class="subtle">READY</span></div><div class="speed"><span>ROTATION SPEED</span><strong id="rotation">0<small> deg/s</small></strong><div class="meter"><i id="meter"></i></div></div><div class="metrics"><div><span>POWER</span><strong id="power">0%</strong></div><div><span>DIRECTION</span><strong id="direction">0°</strong></div><div><span>ACCELERATION</span><strong id="acceleration">0.00 g</strong></div></div><p id="last-event" class="last-event">No swing recorded</p></section>
+    <section class="panel calibration"><div class="section-head"><div><p class="eyebrow">SETUP</p><h2>Calibrate grip</h2></div><span class="calibration-point"></span></div><p class="detail">Hold the phone in your normal grip and keep it steady while the gyro baseline is captured.</p><button id="calibrate" class="secondary">CALIBRATE NEUTRAL POSITION</button></section>
+    <section class="panel settings"><div class="section-head"><div><p class="eyebrow">PREFERENCES</p><h2>Controller settings</h2></div></div><label class="setting-label" for="sensitivity"><span>Swing sensitivity</span><output id="sensitivity-value">1.0×</output></label><input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"><label class="toggle"><span><b>Impact vibration</b><small>Only vibrates after the desktop sends a HIT event.</small></span><input id="vibration" type="checkbox" checked></label><p id="sensor-state" class="detail">Checking phone sensors…</p></section>
+    <section class="panel history"><div class="section-head"><div><p class="eyebrow">RECENT LINKS</p><h2>Connection history</h2></div><button id="clear-history" class="text-button">CLEAR</button></div><ol id="history-list"><li class="empty">No sessions recorded yet.</li></ol></section>
+    <p class="safety-note">Hold the phone securely. Use a short, controlled swing and keep clear space around you.</p>
+  </main>
+  <script src="mobile.js"></script>
+</body>
+</html>

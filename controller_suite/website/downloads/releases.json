@@ -1,0 +1,10 @@
+{
+  "android": {
+    "file": "MobileController.apk",
+    "available": true
+  },
+  "windows": {
+    "file": "DesktopController-Setup-1.0.0.exe",
+    "available": true
+  }
+}
